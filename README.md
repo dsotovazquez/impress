@@ -1,55 +1,39 @@
-## Python Environment Setup
+## Local installation and notebook kernel
 
-Run these commands from the project root, where `pyproject.toml` is located.
+Use **Python 3.12** and run the following commands from the repository root. The virtual environment folder name does not determine its Python version.
 
-### 1. Create a Python 3.12 virtual environment
-
-```bash
-/opt/homebrew/bin/python3.12 -m venv .venv312
-```
-
-### 2. Activate the environment
+### 1. Create a virtual environment
 
 ```bash
-source .venv312/bin/activate
+python3.12 --version
+python3.12 -m venv .venv
 ```
 
-Activate it whenever you open a new terminal to work on the project.
+### 2. Install the project
 
-### 3. Upgrade pip
+Install the package in editable mode so changes under `src/impress_ml/` are available without reinstalling.
 
 ```bash
-python -m pip install --upgrade pip
+./.venv/bin/python -m pip install --upgrade pip
+./.venv/bin/python -m pip install -e .
 ```
 
-### 4. Install the project and its dependencies
+### 3. Register the Jupyter kernel
 
 ```bash
-python -m pip install -e .
+./.venv/bin/python -m pip install ipykernel
+
+./.venv/bin/python -m ipykernel install \
+    --user \
+    --name impress-ml \
+    --display-name "Python 3.12 (impress-ml)"
 ```
 
-This command reads `pyproject.toml`, installs the declared dependencies,
-and installs the `impress_ml` package in editable mode.
+### 4. Select the kernel in VS Code
 
-Changes to your Python source files are available without reinstalling
-the package. Restart the notebook kernel or use autoreload to reload
-previously imported modules.
+Open a notebook under `notebooks/`, click **Select Kernel**, and choose **Python 3.12 (impress-ml)**.
 
-### 5. Install notebook and testing tools
-
-```bash
-python -m pip install ipykernel pytest
-```
-
-### 6. Select the kernel in VS Code
-
-Open a notebook and select:
-
-**Select Kernel → Python Environments → .venv312**
-
-### 7. Verify the installation
-
-Run this code in a notebook cell:
+Run this cell to verify the interpreter and package location:
 
 ```python
 import sys
@@ -59,13 +43,64 @@ print(sys.executable)
 print(impress_ml.__file__)
 ```
 
-The interpreter should belong to `.venv312`, and the package should
-point to `src/impress_ml`.
+Expected paths:
 
-### Updating dependencies
-
-After adding or changing dependencies in `pyproject.toml`, run:
-
-```bash
-python -m pip install -e .
+```text
+<repository>/.venv/bin/python
+<repository>/src/impress_ml/__init__.py
 ```
+
+### 5. Import shared modules
+
+The distribution is named `impress-ml`, while the Python import package is named `impress_ml`.
+
+```python
+from impress_ml import data_loading, evaluation, preprocessing
+from impress_ml import logging as impress_logging
+```
+
+Restart the notebook kernel after modifying modules that have already been imported.
+
+### Git exclusions
+
+Add these entries to `.gitignore`:
+
+```gitignore
+.venv/
+.venv312/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+```
+
+### Importing shared modules in notebooks
+
+After installing the project with `pip install -e .`, modules under `src/impress_ml/` can be imported from any notebook without modifying `sys.path`.
+
+Import entire modules:
+
+```python
+from impress_ml import data
+from impress_ml import data_loading
+from impress_ml import evaluation
+from impress_ml import plotting
+from impress_ml import preprocessing
+```
+
+To distinguish the project's logging module from Python's standard `logging` module, use an alias:
+
+```python
+from impress_ml import logging as impress_logging
+```
+
+You can also import individual functions using their actual names:
+
+```python
+from impress_ml.module_name import function_name
+```
+
+The installation name is **`impress-ml`**; the Python import name is **`impress_ml`**.
+
+Restart the notebook kernel after changing modules that have already been imported.
+
