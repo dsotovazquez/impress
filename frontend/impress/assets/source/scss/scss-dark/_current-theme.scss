@@ -1,0 +1,71 @@
+.dark-layout {
+  //css here for dark layouts
+  .service-item-current-style1 {
+    background-color: $dark-bg-lighter;
+    .service-content{
+      background-color: $dark-bg-lighter;
+    }
+  }
+  .about-box {
+    .help-details{
+      background-color: $dark-bg-lighter;
+    }
+  }
+  .icon-box {
+    .icon{
+      &.icon-gray{
+        background-color: $dark-bg-lighter;
+      }
+    }
+  }
+  .tm-sc-team-box {
+    .tm-content{
+      background-color: $dark-bg-lighter;
+    }
+  }
+  .tm-sc-testimonials{
+    &.testimonials-style-current-theme{
+      .testimonial-text-holder{
+        background-color: $dark-bg-lightest;
+      }
+    }
+  }
+  .contact-details,
+  .booking-form{
+    background-color: $dark-bg-lightest;
+  }
+  .company-service{
+    &:before{
+      background-color: $dark-bg-light;
+    }
+  }
+  .border-top{
+    border-top: 1px solid $dark-bg-lightest;
+  }
+  .service-item-current-style2{
+    .service-content{
+      background-color: $dark-bg-light;
+    }
+  }
+  .team-member{
+    .team-details{
+      background-color: $dark-bg-lightest;
+      border: 1px solid $dark-bg-lighter;
+    }
+  }
+  .testimonial{
+    &.style2{
+      .testimonial-wrapper{
+        .content{
+          background-color: $dark-bg-lightest;
+        }
+      }
+    }
+  }
+
+  .blog-style1-current-theme{
+    .post{
+      background-color: $dark-bg-lightest;
+    }
+  }
+}
