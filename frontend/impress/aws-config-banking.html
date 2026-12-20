@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Config for Banking | Daniel Soto Vazquez</title>
+  <meta name="description" content="How I implemented conformance packs, custom AWS Config rules and remediation across a bank’s AWS accounts using Lambda and CloudFormation StackSets.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Banking · DevSecOps</p>
+          <h1>AWS Config across accounts</h1>
+          <p>I helped a bank apply a common set of configuration checks across development, preproduction and production. The security team could maintain the checks centrally while each account controlled access to its resources.</p>
+        </div>
+        <img src="images/services/aws-config.svg" width="720" height="410" alt="AWS Config controls shared across three banking environments">
+      </div>
+    </header>
+    <div style="width:min(1120px,90%);margin:24px auto 0">
+      <a href="index.html?architecture=aws-config-banking#gallery">View architecture in the zoomable gallery →</a>
+    </div>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">How the accounts work together</h2>
+      <div class="choices" role="group" aria-label="Choose a workflow">
+        <button aria-pressed="true" aria-controls="deploy">Deployment</button>
+        <button aria-pressed="false" aria-controls="correct">Remediation</button>
+        <button aria-pressed="false" aria-controls="notify">Notifications</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="deploy">
+          <ol>
+            <li><b>Management account</b>CloudFormation StackSets</li>
+            <li><b>Workload accounts</b>AWS Config conformance packs</li>
+            <li><b>Resource evaluation</b>Custom rules backed by Lambda</li>
+          </ol>
+          <p>StackSets distributed the packs across environments. A separate delivery pipeline deployed the Lambda code behind the custom checks.</p>
+        </div>
+        <div class="flow" id="correct" hidden>
+          <ol>
+            <li><b>Security account</b>Remediation Lambda function</li>
+            <li><b>Workload account</b>Dedicated remediation role</li>
+            <li><b>Target resource</b>Corrective action on EC2</li>
+          </ol>
+          <p>The role in the target account defined which changes the remediation function could make. The rule that evaluated the resource had a separate responsibility.</p>
+        </div>
+        <div class="flow" id="notify" hidden>
+          <ol>
+            <li><b>Workload account</b>AWS Config change notification</li>
+            <li><b>Security account</b>Amazon SNS topic</li>
+            <li><b>Operations</b>Lambda creates an alarm and notifies Slack</li>
+          </ol>
+          <p>The notification function connected configuration changes to CloudWatch alarms and the team’s Slack channel. The monitoring design also linked CloudWatch alarms to Prometheus.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Keeping the checks consistent</h2>
+          <p>The bank ran EC2 workloads in separate AWS accounts. Maintaining each rule independently would have made it harder to keep the environments aligned. I grouped the controls into AWS Config conformance packs and used CloudFormation StackSets to deploy them from the management account.</p>
+        </section>
+        <section>
+          <h2>Evaluating a configuration change</h2>
+          <p>When an EC2 configuration changed, AWS Config recorded the resource state. For checks that needed custom logic, a Lambda function evaluated that configuration against the bank’s requirements and reported the result to AWS Config.</p>
+          <p>A change notification and a compliance finding answer different questions. The first tells operators what changed. The second tells them whether the resulting configuration meets the rule.</p>
+        </section>
+        <section>
+          <h2>Correcting a finding</h2>
+          <p>I implemented separate Lambda functions for corrective actions. For an EC2 resource in a workload account, the remediation function used that account’s dedicated IAM role to apply the change. This kept permission to modify a resource separate from the logic used to evaluate it.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Two delivery pipelines</h2>
+          <p>The security account hosted the source code in AWS CodeCommit. One AWS CodePipeline workflow deployed custom rule functions. A second deployed remediation functions, allowing either set of functions to change independently.</p>
+        </section>
+        <section>
+          <h2>Configuration history</h2>
+          <p>A central Amazon S3 bucket in the security account stored AWS Config snapshots. The team could review recorded configurations alongside the operational alerts.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

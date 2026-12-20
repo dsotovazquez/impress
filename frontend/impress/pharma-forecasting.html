@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharma Forecasting &amp; Agentic AI | Daniel Soto Vazquez</title>
+  <meta name="description" content="An AWS MVP for commercial forecasting in pharma. Explore SageMaker model workflows, Bedrock agents, MCP tools and infrastructure as code with Terraform.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow li { overflow-wrap: anywhere }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Pharmaceutical industry · Implemented MVP</p>
+          <h1>Forecasting &amp; agentic AI</h1>
+          <p>For a pharmaceutical client, I designed a commercial forecasting platform and deployed its MVP infrastructure on AWS using Terraform. The goal was to help analysts compare forecasts and find the evidence behind their assumptions.</p>
+        </div>
+        <img src="images/services/pharma-forecasting.svg" width="720" height="410" alt="Illustration of forecast scenarios and tools available to an AI agent through MCP">
+      </div>
+    </header>
+    <div style="width:min(1120px,90%);margin:24px auto 0">
+      <a href="index.html?architecture=pharma-forecasting#gallery">View architecture in the zoomable gallery →</a>
+    </div>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">How would an analyst compare two scenarios?</h2>
+      <p>Consider a commercial analyst asking why a growth scenario differs from the baseline. This example traces the proposed workflow from model inputs to a documented comparison.</p>
+      <div class="choices" role="group" aria-label="Explore the architecture">
+        <button aria-pressed="true" aria-controls="data">Prepare data</button>
+        <button aria-pressed="false" aria-controls="models">Run forecasts</button>
+        <button aria-pressed="false" aria-controls="tools">Call tools</button>
+        <button aria-pressed="false" aria-controls="evidence">Find evidence</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="data">
+          <ol>
+            <li><b>Project access</b>Subscribe to approved datasets in SageMaker Unified Studio</li>
+            <li><b>Feature processing</b>Transform data with Spark and check its quality</li>
+            <li><b>Feature Store</b>Publish validated features for training and scoring</li>
+          </ol>
+          <p>A failed quality check would stop the job before the feature group receives the new data.</p>
+        </div>
+        <div class="flow" id="models" hidden>
+          <ol>
+            <li><b>Training</b>Prepare datasets and evaluate candidate models</li>
+            <li><b>Model Registry</b>Review metrics and approve a model version</li>
+            <li><b>Inference</b>Generate results in a batch job or through an endpoint</li>
+          </ol>
+          <p>The design links predictions to the model version, input data and evaluation artifacts used for that run.</p>
+        </div>
+        <div class="flow" id="tools" hidden>
+          <ol>
+            <li><b>Planner</b>Break the analyst’s question into tasks</li>
+            <li><b>Inference tool</b>Retrieve the baseline and growth scenario through MCP</li>
+            <li><b>Comparison</b>Identify where the model outputs differ</li>
+          </ol>
+          <p>The forecasting model supplies the numbers. The agent coordinates the requests and explains the comparison.</p>
+        </div>
+        <div class="flow" id="evidence" hidden>
+          <ol>
+            <li><b>Retrieval tool</b>Request documents relevant to the scenario</li>
+            <li><b>Filtered search</b>Limit results to the authorized tenant and context</li>
+            <li><b>Analyst review</b>Compare documented assumptions with the forecast outputs</li>
+          </ol>
+          <p>A document can support a stated assumption. Establishing how much it changed the forecast would require a separate model comparison.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Separate projects for forecasting teams</h2>
+          <p>I designed the platform around SageMaker Unified Studio projects for commercial use cases such as growth forecasting, anomaly detection and scenario simulation. Each project would have its own repository, access to approved data and a dedicated location for model artifacts and metrics.</p>
+          <p>I deployed reusable workflows for feature processing, training, model registration and inference. Batch jobs handled larger scoring runs, while the endpoint workflow included staging and approval before promotion.</p>
+        </section>
+        <section>
+          <h2>How agents reach models and documents</h2>
+          <p>I developed Model Context Protocol (MCP) services to connect AI agents to enterprise systems. The architecture separates tools for model inference from tools for document retrieval. That lets an Amazon Bedrock agent request a forecast and look up the assumptions behind it through distinct interfaces.</p>
+        </section>
+        <section>
+          <h2>Keeping the evidence current</h2>
+          <p>I implemented incremental SharePoint synchronization using Microsoft Graph, EventBridge, Lambda and Step Functions. The workflow tracks changes between runs so it can process updated files without downloading the entire library again.</p>
+          <p>The retrieval design adds classification, content filtering and metadata before indexing document fragments for semantic search. Tenant and context filters narrow the passages available to the agent.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>MVP scope</h2>
+          <p>I provisioned the implemented components with Terraform. The MVP covered the forecasting workflows and part of the agent platform. The interactive example illustrates the broader design.</p>
+        </section>
+        <section>
+          <h2>What operators could track</h2>
+          <p>I added CloudWatch metrics and operational reports for document ingestion and retrieval. The MLOps design also records data quality reports, execution manifests and model evaluation results.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

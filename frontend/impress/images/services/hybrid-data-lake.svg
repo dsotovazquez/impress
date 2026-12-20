@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410">
+  <title>Hybrid data lake on AWS</title>
+  <rect width="720" height="410" fill="#102438"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="360" y="61" fill="#9de5d9" font-size="24" letter-spacing="4">ARCHITECTURE DESIGN</text>
+    <g fill="#edf6f4">
+      <rect x="54" y="103" width="172" height="54" rx="12"/><rect x="54" y="176" width="172" height="54" rx="12"/><rect x="54" y="249" width="172" height="54" rx="12"/>
+    </g>
+    <g fill="#102438" font-size="22"><text x="140" y="138">IoT</text><text x="140" y="211">SaaS</text><text x="140" y="284">Databases</text></g>
+    <path d="M226 130H260L313 203 260 276H226M226 203H313M465 203H538" fill="none" stroke="#9de5d9" stroke-width="4"/>
+    <g fill="#14665f" stroke="#9de5d9" stroke-width="3">
+      <path d="M313 146V259C313 294 465 294 465 259V146Z"/>
+      <ellipse cx="389" cy="146" rx="76" ry="25"/>
+    </g>
+    <text x="389" y="228" font-size="36" fill="white">S3</text>
+    <path d="M535 252V207H568V252ZM583 252V174H616V252ZM631 252V138H664V252Z" fill="#ffce72"/>
+    <text x="360" y="370" font-size="42" fill="white">Hybrid Data Lake</text>
+  </g>
+</svg>

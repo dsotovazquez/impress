@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410">
+  <title>SAP sales history and forecast</title>
+  <rect width="720" height="410" fill="#102438"/>
+  <g font-family="Arial,sans-serif">
+    <text x="54" y="74" font-size="41" font-weight="bold" fill="white">SAP Sales Forecasting</text>
+    <g stroke="#395268"><path d="M56 133H665M56 192H665M56 251H665M56 310H665"/></g>
+    <path d="M405 215L450 140 495 164 552 109 610 150 665 99V224L610 249 552 180 495 245 450 203Z" fill="#ffce72" opacity=".19"/>
+    <path d="M405 110V315" stroke="#abbbca" stroke-dasharray="5 6" stroke-width="2"/>
+    <g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M56 283L100 252 144 267 190 190 233 228 270 217 316 147 356 197 405 215" stroke="#82e2d0"/>
+      <path d="M405 215L450 171 495 204 552 144 610 199 665 159" stroke="#ffce72" stroke-dasharray="10 12"/>
+    </g>
+    <g font-size="25" font-weight="bold"><text x="56" y="365" fill="#82e2d0">Sales history</text><text x="436" y="365" fill="#ffce72">Forecast</text></g>
+  </g>
+</svg>

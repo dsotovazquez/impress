@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410">
+  <title>CloudWatch to Checkmk</title>
+  <rect width="720" height="410" fill="#102438"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#fff">
+    <text x="360" y="78" fill="#94e4d3" font-size="24" letter-spacing="4">AIRLINE OPERATIONS</text>
+    <path d="M0 204H98L115 186L138 243L164 148L187 204H284L312 176L339 244L368 115L394 264L421 204H526L545 183L565 223L586 162L604 204H720" fill="none" stroke="#76e1cb" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="187" cy="204" r="10" fill="#ffc76c"/><circle cx="526" cy="204" r="10" fill="#ffc76c"/>
+    <text x="360" y="340" font-size="46" font-weight="bold">CloudWatch → Checkmk</text>
+  </g>
+</svg>

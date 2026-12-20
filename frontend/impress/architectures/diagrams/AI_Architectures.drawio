@@ -1,4 +1,4 @@
-<mxfile host="Electron">
+<mxfile host="Electron" pages="2">
   <diagram name="MLOPs Preprocessing Pipeline" id="kjTf6daRN2LzqVdCMn2l">
     <mxGraphModel dx="4150" dy="2271" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
@@ -320,6 +320,14 @@
         <mxCell id="M8MVniSytFCdK5VUpqPB-97" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;&lt;blockquote&gt;&lt;p&gt;&lt;strong&gt;Driver and executors run on the SageMaker job instances; data partitions are processed in parallel.&lt;/strong&gt;&lt;/p&gt;&lt;/blockquote&gt;&lt;/div&gt;&lt;div&gt;  &lt;/div&gt;" vertex="1">
           <mxGeometry height="13" width="254" x="907.6399999999999" y="1021.0300000000007" as="geometry" />
         </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="6niZpwXQ3AbOAbrnpPoD" name="Forecasting Platform">
+    <mxGraphModel dx="1162" dy="636" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
       </root>
     </mxGraphModel>
   </diagram>

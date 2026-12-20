@@ -9,8 +9,8 @@ Ejecuta estos comandos desde la raíz de impress en el Mac, con draw.io instalad
 
 Para publicar directamente desde draw.io añade --publish al comando de exportación, con la categoría, caso y nombre deseados. Usa --page 2 para la segunda pestaña. La combinación categoría/caso/nombre determina qué imagen se sustituye. Usa un nombre distinto para añadir una arquitectura. Sin archivos explícitos el script procesa la primera página de cada .drawio de la carpeta.
 
-- Categorías: mlops, generative-ai, devops, networking, security.
-- Casos opcionales: brar, skin-cancer, kit-digital, hackathon.
+- Categorías: mlops, generative-ai, devops, networking, security, data, cloud.
+- Casos opcionales: brar, skin-cancer, kit-digital, hackathon, checkmk, aws-config-banking, packer-red-hat-ami, sap-sales-forecast, serverless-landing-zone, hybrid-data-lake, pharma-forecasting.
 - S3 directo: s3://xs-tf-euw1-saga-training-artifacts-df-dev/use_cases/brar/images/architectures/<categoría>/<caso opcional>/<nombre>.png
 - PNG, JPEG o WebP hasta 30 MiB y 40 megapíxeles. Metadatos S3 opcionales title y description en ASCII.
 - La Lambda impress-brar-architectures regenera el catálogo y las vistas WebP al crear, reemplazar o borrar imágenes en S3. Recarga la portada tras unos segundos. Borrar el original retira la tarjeta, pero las versiones WebP antiguas permanecen en images/architecture-gallery/ y pueden seguir disponibles mediante URL directa.

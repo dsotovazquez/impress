@@ -8,8 +8,9 @@ root = Path(__file__).resolve().parents[2]
 diagrams = root / "frontend/impress/architectures/diagrams"
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("files", nargs="*", type=Path, help="Defaults to all .drawio files in the local diagrams folder")
-p.add_argument("--category", choices=["mlops","networking","devops","security","generative-ai"], default="mlops")
-p.add_argument("--case", choices=["skin-cancer","kit-digital","hackathon","brar"])
+p.add_argument("--category", choices=["mlops","networking","devops","security","generative-ai","data","cloud"], default="mlops")
+p.add_argument("--case", choices=["skin-cancer","kit-digital","hackathon","brar","checkmk",
+                               "aws-config-banking","packer-red-hat-ami","sap-sales-forecast","serverless-landing-zone","hybrid-data-lake","pharma-forecasting"])
 p.add_argument("--page", type=int, default=1, help="Page number starting at 1")
 p.add_argument("--name", help="Stable image filename without extension, for one diagram")
 p.add_argument("--description", default="", help="Short English description (ASCII)")

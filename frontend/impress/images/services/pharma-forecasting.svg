@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410">
+  <title>Pharma forecasting and agentic AI</title>
+  <rect width="720" height="410" fill="#102438"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="360" y="58" fill="#9de5d9" font-size="24" letter-spacing="4">PHARMA · AWS MVP</text>
+    <g fill="none" stroke="#416274" stroke-width="2">
+      <path d="M56 126H354M56 188H354M56 250H354M124 100V275M208 100V275M292 100V275"/>
+    </g>
+    <path d="M208 178L278 125 349 87V173L278 201Z" fill="#ffce72" opacity=".23"/>
+    <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M56 258L93 208 136 229 178 165 208 178" stroke="#9de5d9"/>
+      <path d="M208 178L278 162 349 125" stroke="#ffce72" stroke-dasharray="9 12"/>
+      <path d="M406 184H528L599 112M528 184L600 254M528 184H646" stroke="#9de5d9" stroke-width="4"/>
+    </g>
+    <circle cx="528" cy="184" r="52" fill="#14665f" stroke="#9de5d9" stroke-width="3"/>
+    <g fill="#ffce72"><circle cx="599" cy="112" r="14"/><circle cx="600" cy="254" r="14"/><circle cx="646" cy="184" r="14"/></g>
+    <text x="528" y="193" font-size="26" fill="white">MCP</text>
+    <text x="360" y="357" font-size="43" fill="white">Forecasting + Agentic AI</text>
+  </g>
+</svg>

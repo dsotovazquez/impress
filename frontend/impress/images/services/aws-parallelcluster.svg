@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410">
+  <title>AWS ParallelCluster for Ansys Fluent</title>
+  <defs>
+    <g id="node" fill="#14665f" stroke="#91e5d3" stroke-width="2">
+      <rect width="64" height="48" rx="8"/>
+      <path d="M12 16H52M12 30H36" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="720" height="410" fill="#102438"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="360" y="58" fill="#9de5d9" font-size="24" letter-spacing="4">HPC · ANSYS FLUENT</text>
+    <path d="M360 147V184M120 226V184H600V226M216 226V184M312 226V184M408 226V184M504 226V184" stroke="#9de5d9" stroke-width="4" fill="none"/>
+    <rect x="239" y="94" width="242" height="56" rx="12" fill="#ffce72"/>
+    <text x="360" y="131" fill="#102438" font-size="25">Head node</text>
+    <use href="#node" x="88" y="225"/><use href="#node" x="184" y="225"/><use href="#node" x="280" y="225"/>
+    <use href="#node" x="376" y="225"/><use href="#node" x="472" y="225"/><use href="#node" x="568" y="225"/>
+    <text x="360" y="354" fill="white" font-size="46">AWS ParallelCluster</text>
+  </g>
+</svg>

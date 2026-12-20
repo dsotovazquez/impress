@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serverless Landing Zone Design | Daniel Soto Vazquez</title>
+  <meta name="description" content="A proposed AWS Control Tower landing zone for a serverless platform, with shared identity, security, monitoring and delivery services. Design only.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow li { overflow-wrap: anywhere }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">AWS architecture · Design only</p>
+          <h1>Serverless landing zone</h1>
+          <p>I designed a multi-account AWS environment for a serverless mobility platform. The project ended at the architecture stage. The platform was never deployed.</p>
+        </div>
+        <img src="images/services/serverless-landing-zone.svg" width="720" height="410" alt="Proposed Control Tower organization with separate security, delivery and workload accounts">
+      </div>
+    </header>
+    <div style="width:min(1120px,90%);margin:24px auto 0">
+      <a href="index.html?architecture=serverless-landing-zone#gallery">View architecture in the zoomable gallery →</a>
+    </div>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">Explore the proposed architecture</h2>
+      <div class="choices" role="group" aria-label="Choose an architecture view">
+        <button aria-pressed="true" aria-controls="accounts">Accounts</button>
+        <button aria-pressed="false" aria-controls="identity">Workforce access</button>
+        <button aria-pressed="false" aria-controls="app">Application</button>
+        <button aria-pressed="false" aria-controls="delivery">Delivery</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="accounts">
+          <ol>
+            <li><b>Organization</b>AWS Control Tower and the management account</li>
+            <li><b>Shared accounts</b>Audit, log archive, monitoring and DevOps</li>
+            <li><b>Workload accounts</b>Driver and vehicle APIs by market and environment</li>
+          </ol>
+          <p>Shared teams would manage organization-wide controls. Application teams would own the services in their workload accounts.</p>
+        </div>
+        <div class="flow" id="identity" hidden>
+          <ol>
+            <li><b>Corporate directory</b>Active Directory groups synchronized with Azure AD</li>
+            <li><b>Federation</b>SAML sign-in and SCIM group provisioning</li>
+            <li><b>AWS access</b>IAM Identity Center permission sets for each account</li>
+          </ol>
+          <p>Corporate group membership would determine which AWS accounts an engineer could access and what they could do there.</p>
+        </div>
+        <div class="flow" id="app" hidden>
+          <ol>
+            <li><b>Web application</b>React assets from Amazon S3 through CloudFront</li>
+            <li><b>API access</b>Amazon Cognito tokens and API Gateway routes</li>
+            <li><b>Workload services</b>AWS Lambda functions and DynamoDB tables</li>
+          </ol>
+          <p>A request for a driver record would follow a different API route from a request for vehicle details. Each service would run in its own account.</p>
+        </div>
+        <div class="flow" id="delivery" hidden>
+          <ol>
+            <li><b>Source</b>Application and infrastructure repositories</li>
+            <li><b>Build and review</b>CodePipeline, CodeBuild and SonarQube checks</li>
+            <li><b>Release paths</b>Frontend assets, Lambda code and Terraform changes</li>
+          </ol>
+          <p>Separate pipelines would let teams update the web application independently of backend or infrastructure changes.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>What should each market own?</h2>
+          <p>The design covered Spain, France and Germany. Each market needed separate preproduction and production environments. I used the market, service and environment to define account boundaries, then assigned shared responsibilities to dedicated accounts.</p>
+          <p>For example, the team responsible for the driver API could release a change in one market’s preproduction account while the central audit team retained access to organization-wide records.</p>
+        </section>
+        <section>
+          <h2>Separate access for engineers and users</h2>
+          <p>The workforce access model used corporate identities and AWS permission sets. For people using the application, the proposal used Amazon Cognito and tokens for API requests. This distinction kept access to the application separate from administrative access to AWS.</p>
+        </section>
+        <section>
+          <h2>Where operational data would go</h2>
+          <p>The design routed fleet telemetry through Amazon Data Firehose into an S3 data lake. AWS Glue would catalog and transform the raw data. Lake Formation permissions would govern access to curated datasets for reporting.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Security and audit</h2>
+          <p>The proposal grouped CloudTrail logs and AWS Config snapshots in a central archive. A separate audit account would give the security team a view of findings from GuardDuty and Security Hub.</p>
+        </section>
+        <section>
+          <h2>Monitoring</h2>
+          <p>CloudWatch would collect application logs and metrics. The proposed notification path connected CloudWatch alarms to Amazon SNS and Lambda for delivery to Slack and Teams.</p>
+        </section>
+        <section>
+          <h2>Design deliverable</h2>
+          <p>The deliverable was a set of architecture diagrams covering account boundaries, access, service interactions and operations. Performance, cost and resilience remain untested.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

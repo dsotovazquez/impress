@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAP Sales Forecasting | Daniel Soto Vazquez</title>
+  <meta name="description" content="An SAP sales forecasting data product using AWS Glue, Step Functions, Lambda and Amazon Forecast for parallel model training, selection and on-demand queries.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow li { overflow-wrap: anywhere }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Data product · SAP and AWS</p>
+          <h1>SAP sales forecasting</h1>
+          <p>How many units of a product will a store need next week? For a company specializing in SAP environments, I built a data product that turned sales records into demand forecasts that users could retrieve directly from SAP.</p>
+        </div>
+        <div>
+          <img src="images/services/sap-forecast.svg" width="720" height="410" alt="Illustration of the transition from historical sales to forecast demand">
+          <small>Illustrative series · No customer sales data</small>
+        </div>
+      </div>
+    </header>
+    <div style="width:min(1120px,90%);margin:24px auto 0">
+      <a href="index.html?architecture=sap-sales-forecast#gallery">View architecture in the zoomable gallery →</a>
+    </div>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">From SAP orders to demand forecasts</h2>
+      <div class="choices" role="group" aria-label="Explore the forecasting workflow">
+        <button aria-pressed="true" aria-controls="prepare">Prepare data</button>
+        <button aria-pressed="false" aria-controls="train">Train and select</button>
+        <button aria-pressed="false" aria-controls="query">Real-time query</button>
+        <button aria-pressed="false" aria-controls="batch">Batch export</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="prepare">
+          <ol>
+            <li><b>SAP connector</b>Extract sales orders and stock levels</li>
+            <li><b>Amazon S3 and AWS Glue</b>Catalog raw files and transform records</li>
+            <li><b>Amazon Forecast</b>Import demand, related data and item metadata</li>
+          </ol>
+          <p>The Glue job prepared a target series for demand and a related series for price and inventory.</p>
+        </div>
+        <div class="flow" id="train" hidden>
+          <ol>
+            <li><b>AWS Step Functions</b>Start parallel training branches</li>
+            <li><b>Lambda and Amazon Forecast</b>Train candidate predictors and collect evaluation results</li>
+            <li><b>Model selection</b>Select a predictor and generate the forecast</li>
+          </ol>
+          <p>Parallel branches let several candidates train on the same prepared sales data before the workflow compared their results.</p>
+        </div>
+        <div class="flow" id="query" hidden>
+          <ol>
+            <li><b>SAP → API Gateway</b>Request a forecast for an item and location</li>
+            <li><b>AWS Lambda</b>Validate credentials and call QueryForecast</li>
+            <li><b>JSON response</b>Return the requested forecast to SAP</li>
+          </ol>
+          <p>SAP can retrieve an individual prediction immediately after the forecast is available.</p>
+        </div>
+        <div class="flow" id="batch" hidden>
+          <ol>
+            <li><b>Amazon Forecast</b>Generate predictions with the selected model</li>
+            <li><b>CSV export</b>Write the complete set of predictions</li>
+            <li><b>Amazon S3</b>Make the files available for reporting</li>
+          </ol>
+          <p>A report covering many products can use the full export instead of sending a separate request for every item.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Turning order lines into time series</h2>
+          <p>The connector copied sales data from an SAP instance into a raw S3 bucket. An AWS Glue crawler identified the source schema and registered it in the Data Catalog. A Spark ETL job then normalized the records and wrote the prepared datasets to a separate S3 bucket.</p>
+          <p>The transformation mapped material numbers to item identifiers, combined order dates and times into timestamps, and used ordered quantities as the demand target. Price and stock levels supplied additional context for each item.</p>
+        </section>
+        <section>
+          <h2>Automating model selection</h2>
+          <p>I used AWS Step Functions to coordinate data imports, parallel training, evaluation and forecast generation. Lambda functions called Amazon Forecast for each candidate. Once the branches completed, the workflow compared their evaluation results and selected the predictor used to generate demand forecasts.</p>
+        </section>
+        <section>
+          <h2>Serving forecasts back to SAP</h2>
+          <p>An HTTP GET endpoint in Amazon API Gateway let SAP request a forecast on demand. A Lambda function checked the request credentials against AWS Secrets Manager, called <a href="https://docs.aws.amazon.com/forecast/latest/dg/API_forecastquery_QueryForecast.html">QueryForecast</a> and returned JSON.</p>
+          <p>Forecast generation ran separately from the request. This kept training and model selection off the real-time query path.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>My role</h2>
+          <p>I led the design and implementation of the AWS infrastructure in Terraform. I also built the data preparation and forecasting workflow that connected SAP to Amazon Forecast.</p>
+        </section>
+        <section>
+          <h2>Source data</h2>
+          <p><strong>VBAK and VBAP</strong><br>Sales order headers and individual line items.</p>
+          <p><strong>MARD</strong><br>Stock levels by material and storage location.</p>
+        </section>
+        <section>
+          <h2>Two ways to use the results</h2>
+          <p>A planner could check an individual item in SAP. Reporting jobs could read the full CSV export from S3. Both used predictions generated by the selected model.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

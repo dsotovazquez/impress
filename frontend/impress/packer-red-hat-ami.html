@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red Hat AMI Automation | Daniel Soto Vazquez</title>
+  <meta name="description" content="How I automated Red Hat Enterprise Linux image hardening, patching and publication to AWS for a bank using Packer, VMware and VM Import/Export.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow li { overflow-wrap: anywhere }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Banking · DevSecOps</p>
+          <h1>Red Hat AMI automation</h1>
+          <p>I designed a Packer pipeline for a bank to turn a standard Red Hat Enterprise Linux image into a hardened, patched Amazon Machine Image (AMI). New EC2 instances could start with the bank’s baseline already in place.</p>
+        </div>
+        <img src="images/services/packer-red-hat.svg" width="720" height="410" alt="Packer builds a Red Hat image for publication as an AWS AMI">
+      </div>
+    </header>
+    <div style="width:min(1120px,90%);margin:24px auto 0">
+      <a href="index.html?architecture=packer-red-hat-ami#gallery">View architecture in the zoomable gallery →</a>
+    </div>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">From a base image to a running instance</h2>
+      <div class="choices" role="group" aria-label="Explore the image pipeline">
+        <button aria-pressed="true" aria-controls="build">Build</button>
+        <button aria-pressed="false" aria-controls="patch">Harden and patch</button>
+        <button aria-pressed="false" aria-controls="import-image">Publish to AWS</button>
+        <button aria-pressed="false" aria-controls="launch">Launch EC2</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="build">
+          <ol>
+            <li><b>Bitbucket</b>Versioned Packer template</li>
+            <li><b>HashiCorp Packer</b>Orchestrate the build through the VMware API</li>
+            <li><b>Private cloud</b>Prepare the Red Hat virtual machine</li>
+          </ol>
+          <p>The team could repeat the build from the same template whenever the base image or provisioning steps changed.</p>
+        </div>
+        <div class="flow" id="patch" hidden>
+          <ol>
+            <li><b>Hardening</b>Apply the bank’s operating system baseline</li>
+            <li><b>Patching</b>Install updates on the hardened image</li>
+            <li><b>AWS preparation</b>Apply cloud-specific changes and package the OVA</li>
+          </ol>
+          <p>The pipeline applied the common Red Hat configuration before preparing the AWS-specific virtual appliance.</p>
+        </div>
+        <div class="flow" id="import-image" hidden>
+          <ol>
+            <li><b>Amazon S3</b>Stage the patched OVA in the import bucket</li>
+            <li><b>VM Import/Export</b>Import the virtual appliance into AWS</li>
+            <li><b>Amazon EC2</b>Make the resulting Red Hat AMI available to target accounts</li>
+          </ol>
+          <p>The import step turned the VMware build artifact into an image that EC2 could launch.</p>
+        </div>
+        <div class="flow" id="launch" hidden>
+          <ol>
+            <li><b>Target account</b>Select the published AMI</li>
+            <li><b>Provisioning</b>Launch through CloudForms or EC2 Auto Scaling</li>
+            <li><b>New EC2 instance</b>Boot with the baseline and patches in place</li>
+          </ol>
+          <p>Both provisioning paths could use the same prepared image, including when Auto Scaling added capacity.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Why patch before launch?</h2>
+          <p>When a bank provisions servers across development, preproduction and production, each launch needs a consistent starting point. Moving hardening and patching into the image build meant the provisioning workflow could reuse that work across instances.</p>
+        </section>
+        <section>
+          <h2>One baseline, separate cloud preparation</h2>
+          <p>Packer coordinated the build in the private VMware environment. The workflow used a Red Hat VMX template and Ansible Tower for provisioning. Once the common baseline was ready, the AWS branch applied its platform-specific changes and produced an Open Virtual Appliance (OVA) file.</p>
+          <p>This separation let the team maintain the operating system baseline independently of the packaging required by each cloud provider.</p>
+        </section>
+        <section>
+          <h2>What changed for the bank</h2>
+          <p>The DevOps team could publish a reusable AMI with the patches already installed. An operator requesting a server through CloudForms and an Auto Scaling group launching a new instance could both start from that image.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>What each artifact does</h2>
+          <p><strong>Packer template</strong><br>Defines the repeatable build process in source control.</p>
+          <p><strong>OVA</strong><br>Carries the prepared virtual machine from VMware to the S3 import bucket.</p>
+          <p><strong>AMI</strong><br>Provides the launch image for EC2 in the target AWS accounts.</p>
+        </section>
+        <section>
+          <h2>Scope of the automation</h2>
+          <p>A new AMI supplies the baseline for future launches. Publishing it does not patch instances that are already running. Those require a separate update or replacement process.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

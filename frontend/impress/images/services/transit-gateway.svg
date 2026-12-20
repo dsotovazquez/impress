@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="name">
+  <title id="name">AWS Transit Gateway connects two VPCs to a pair of firewalls</title>
+  <rect width="720" height="410" fill="#102438"/>
+  <g stroke="#70d8c6" stroke-width="4" fill="none">
+    <path d="M170 112H218L296 205 218 298H170M424 205L502 112H550M424 205L502 298H550"/>
+    <circle cx="360" cy="205" r="80" opacity=".3"/>
+    <circle cx="360" cy="205" r="64" fill="#14665f"/>
+  </g>
+  <g fill="#edf6f4"><rect x="38" y="79" width="132" height="66" rx="14"/><rect x="38" y="265" width="132" height="66" rx="14"/></g>
+  <g fill="#ffce72"><rect x="550" y="79" width="132" height="66" rx="14"/><rect x="550" y="265" width="132" height="66" rx="14"/></g>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#102438">
+    <text x="104" y="121">VPC 1</text><text x="104" y="307">VPC 2</text>
+    <text x="616" y="120">Firewall A</text><text x="616" y="306">Firewall B</text>
+    <text x="360" y="217" font-size="36" fill="white">TGW</text>
+    <text x="360" y="61" fill="white" font-size="32">AWS Transit Gateway</text>
+  </g>
+</svg>

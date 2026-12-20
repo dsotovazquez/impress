@@ -18,8 +18,10 @@ INPUT = ROOT + "images/architectures/"
 OUTPUT = ROOT + "images/architecture-gallery/"
 CATALOG = OUTPUT + "architectures.json"
 GROUPS = {"mlops": "MLOps", "generative-ai": "Generative AI", "genai": "Generative AI",
-          "devops": "DevOps", "networking": "Networking", "security": "Security"}
-CASES = {"brar", "skin-cancer", "kit-digital", "hackathon"}
+          "devops": "DevOps", "networking": "Networking", "security": "Security",
+          "data": "Data Engineering", "cloud": "Cloud Architecture"}
+CASES = {"brar", "skin-cancer", "kit-digital", "hackathon", "checkmk",
+         "aws-config-banking", "packer-red-hat-ami", "sap-sales-forecast", "serverless-landing-zone", "hybrid-data-lake", "pharma-forecasting"}
 Image.MAX_IMAGE_PIXELS = 40000000
 warnings.simplefilter("error", Image.DecompressionBombWarning)
 s3 = boto3.client("s3")

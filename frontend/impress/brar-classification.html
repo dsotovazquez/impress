@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BRAR Classification | Daniel Soto Vazquez</title>
+  <title>BRAR Classification · Impress Business Challenge | Daniel Soto Vazquez</title>
   <meta name="description" content="Comparing tabular models and panoramic dental X-rays for three BRAR grades, from grouped validation to a held-out test and an AWS deployment design.">
   <link rel="icon" href="images/favicon.png">
   <style>
@@ -13,6 +13,9 @@
     nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
     a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
     a:hover { color: #102438 }
+    .resources { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 20px; font-size: 16px }
+    .report { display: inline-block; padding: 12px 18px; border-radius: 7px; color: white; background: #14665f; text-decoration: none; font-size: 16px }
+    .report:hover, .report:focus-visible { color: white; background: #102438 }
     header { background: #edf6f4 }
     .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
     header .layout { align-items: center }
@@ -47,9 +50,14 @@
     <header>
       <div class="layout">
         <div>
-          <p class="label">Machine learning · Dental imaging</p>
+          <p class="label">Impress Business Challenge · Machine learning</p>
           <h1>BRAR classification</h1>
           <p>Which input better distinguishes three grades of age-adjusted bone loss around teeth? I compared models trained on six patient characteristics with neural networks trained on panoramic dental X-rays.</p>
+          <div class="resources">
+            <a class="report" href="resources/impress-BRAR.pdf" download="impress-BRAR.pdf">Download full report (PDF, 3.1 MB)</a>
+            <a href="https://github.com/dsotovazquez/impress/blob/devel/notebooks/main.ipynb" target="_blank" rel="noopener noreferrer">View notebook on GitHub ↗</a>
+            <a href="resources/Impress-BRAR-Presentation.pdf" target="_blank" rel="noopener noreferrer">View presentation (PDF) ↗</a>
+          </div>
         </div>
         <div class="result">
           Logistic regression · Held-out test

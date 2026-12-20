@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410">
+  <title>Serverless landing zone architecture design</title>
+  <rect width="720" height="410" fill="#102438"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-weight="bold">
+    <text x="360" y="62" fill="#9de5d9" font-size="24" letter-spacing="4">ARCHITECTURE DESIGN</text>
+    <rect x="185" y="100" width="350" height="70" rx="14" fill="#14665f"/>
+    <text x="360" y="145" fill="white" font-size="28">AWS Control Tower</text>
+    <path d="M360 170V229M138 229V199H582V229" fill="none" stroke="#9de5d9" stroke-width="4"/>
+    <g fill="#edf6f4"><rect x="42" y="228" width="192" height="62" rx="12"/><rect x="264" y="228" width="192" height="62" rx="12"/></g>
+    <rect x="486" y="228" width="192" height="62" rx="12" fill="#ffce72"/>
+    <g fill="#102438" font-size="24"><text x="138" y="267">Security</text><text x="360" y="267">DevOps</text><text x="582" y="267">Workloads</text></g>
+    <text x="360" y="363" fill="white" font-size="41">Serverless Landing Zone</text>
+  </g>
+</svg>

@@ -8,6 +8,13 @@
   const image = stage.querySelector('img');
   const [minus, plus, reset, close] = dialog.querySelectorAll('button');
   const cases = new Map([
+    ['aws-config-banking', 'aws-config-banking.html'],
+    ['packer-red-hat-ami', 'packer-red-hat-ami.html'],
+    ['sap-sales-forecast', 'sap-sales-forecast.html'],
+    ['serverless-landing-zone', 'serverless-landing-zone.html'],
+    ['hybrid-data-lake', 'hybrid-data-lake.html'],
+    ['pharma-forecasting', 'pharma-forecasting.html'],
+    ['checkmk', 'cloudwatch-checkmk.html'],
     ['brar', 'brar-classification.html'], ['skin-cancer', 'skin-cancer-classification.html'],
     ['kit-digital', 'kit-digital-case-study.html'], ['hackathon', 'aws-hackathon-2025.html']
   ]);
@@ -108,6 +115,15 @@
         };
       }
       filters.firstChild.click();
+      const selected = new URLSearchParams(location.search).get('architecture');
+      if (cases.has(selected) && rows.some(row => row.case === selected)) {
+        const matches = rows.filter(row => row.case === selected);
+        grid.replaceChildren();
+        for (const button of filters.children) button.setAttribute('aria-pressed','false');
+        matches.forEach(card);
+        status.textContent = 'Showing diagrams for this case study.';
+        filters.addEventListener('click', () => { status.textContent = ''; }, {once:true});
+      }
     } catch (error) {
       status.textContent = 'Could not load the diagrams. Please refresh the page.';
       console.error(error);

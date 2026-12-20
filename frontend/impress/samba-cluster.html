@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows file shares with Samba on AWS | Daniel Soto Vazquez</title>
+  <meta name="description" content="How I designed and built a multi-zone Samba file service on AWS before the launch of Amazon FSx for Windows File Server.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow li { overflow-wrap: anywhere }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+    .topology { margin: 20px 0; background: #edf6f4; border-radius: 14px; padding: 18px; text-align: center }
+    .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: relative; padding-top: 24px }
+    .zones::before { content: ""; position: absolute; inset: 12px 16.666% auto; border-top: 2px solid #14665f }
+    .zones div { position: relative; border-radius: 8px; background: white; padding: 10px 0 }
+    .zones div::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 12px; border-left: 2px solid #14665f }
+    .zones div:nth-child(2)::before { height: 24px }
+    .zones b { color: #14665f; display: block }
+    .zones span { display: block; padding: 8px 2px; margin-top: 10px; background: #102438; color: white }
+    .zones small { display: block; margin-top: 10px }
+    .topology figcaption { margin-top: 16px; font-size: 15px }
+    @media (max-width: 500px) { .topology { padding: 10px; font-size: 14px } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">AWS infrastructure · Design and implementation</p>
+          <h1>Windows file shares with Samba</h1>
+          <p>I designed and built a file service on AWS so Windows users could map a shared drive through a single network name. Behind that name, three Samba servers handled client connections and two storage nodes replicated the data.</p>
+        </div>
+        <img src="images/services/samba-cluster.svg" width="720" height="410" alt="One file share served by three Samba nodes">
+      </div>
+    </header>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">How the cluster worked</h2>
+      <div class="choices" role="group" aria-label="Explore the cluster">
+        <button aria-pressed="true" aria-controls="connect">Windows access</button>
+        <button aria-pressed="false" aria-controls="serve">File sharing</button>
+        <button aria-pressed="false" aria-controls="replicate">Replication</button>
+        <button aria-pressed="false" aria-controls="recover">Failover design</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="connect">
+          <ol>
+            <li><b>Windows client</b>Map a network drive using the share name</li>
+            <li><b>Amazon Route 53</b>Resolve the service name to the Network Load Balancer</li>
+            <li><b>Network Load Balancer</b>Direct the SMB connection to a Samba node</li>
+          </ol>
+          <p>Users could keep the same drive mapping without choosing a specific server.</p>
+        </div>
+        <div class="flow" id="serve" hidden>
+          <ol>
+            <li><b>Client protocol</b>Windows requests a file over SMB</li>
+            <li><b>Samba cluster</b>Three servers coordinate cluster state using CTDB</li>
+            <li><b>File system</b>GFS2 provides the clustered file system layer</li>
+          </ol>
+          <p>Samba presented the network share to Windows. CTDB coordinated state across the Samba processes serving it.</p>
+        </div>
+        <div class="flow" id="replicate" hidden>
+          <ol>
+            <li><b>Zone A</b>Primary storage node with its own EBS volume</li>
+            <li><b>DRBD</b>Replicate block changes across zones</li>
+            <li><b>Zone B</b>Secondary storage node with a separate EBS volume</li>
+          </ol>
+          <p>Each storage node had its own disk. DRBD mirrored the block data between the two nodes.</p>
+        </div>
+        <div class="flow" id="recover" hidden>
+          <ol>
+            <li><b>Failure scenario</b>The primary storage node becomes unavailable</li>
+            <li><b>Pacemaker</b>Coordinate the storage resource transition</li>
+            <li><b>Recovery objective</b>Resume service using the surviving replica</li>
+          </ol>
+          <p>This describes the intended recovery sequence. No measured recovery time or guarantee of uninterrupted SMB sessions is claimed.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Three zones for access, two for storage</h2>
+          <p>I placed one Samba server in a private subnet in each of three Availability Zones in the AWS Ireland Region. The two storage nodes occupied separate zones, with a primary and secondary role.</p>
+          <figure class="topology">
+            <strong>Network Load Balancer</strong>
+            <div class="zones">
+              <div><b>Zone A</b>Samba A<span>EBS</span><small>Primary</small></div>
+              <div><b>Zone B</b>Samba B<span>EBS</span><small>Secondary</small></div>
+              <div><b>Zone C</b>Samba C<span>Windows</span><small>Client</small></div>
+            </div>
+            <figcaption>Placement by zone. The load balancer targets Samba servers. DRBD connects the separate storage nodes in A and B.</figcaption>
+          </figure>
+        </section>
+        <section>
+          <h2>Two different failure scenarios</h2>
+          <p>If a Samba server became unavailable, the load balancer could direct new connections to another healthy server. A storage failure required a separate response. Pacemaker coordinated the storage resources, while DRBD maintained the replica in the other zone.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Before Amazon FSx</h2>
+          <p>This project predated the <a href="https://aws.amazon.com/blogs/aws/new-amazon-fsx-for-windows-file-server-fast-fully-managed-and-secure/">launch of Amazon FSx for Windows File Server</a> on 28 November 2018.</p>
+          <p>The common requirement was a shared file system that Windows applications could access over SMB. With the Samba implementation, our team operated the servers, replication and failover logic ourselves.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="830" viewBox="0 0 1440 830">
+  <title>Airline monitoring across two AWS accounts</title>
+  <desc>EC2 instances in two zones publish metrics through CloudWatch agents. Alarms notify SNS in the monitoring account. Lambda forwards events to Checkmk over UDP port 514. Operators access Checkmk through a load balancer.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#14665f"/></marker>
+    <marker id="access" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#526984"/></marker>
+  </defs>
+  <style>
+    text{font-family:Arial,sans-serif;font-size:23px;fill:#102438;text-anchor:middle}
+    .head{font-size:29px;font-weight:bold}.small{font-size:20px;fill:#405568}
+    .zone{fill:white;stroke:#accac7;stroke-width:2}.tag{fill:#14665f;font-size:20px;font-weight:bold}
+  </style>
+  <rect width="1440" height="830" fill="white"/>
+  <text x="720" y="59" font-size="36" style="font-size:36px;font-weight:bold">CloudWatch alarms for airline operations</text>
+  <rect x="28" y="104" width="652" height="690" rx="22" fill="#edf6f4"/>
+  <rect x="760" y="104" width="652" height="690" rx="22" fill="#eef2f8"/>
+  <text x="354" y="159" class="head">Workload account</text>
+  <text x="1086" y="159" class="head">Monitoring account</text>
+  <g class="zone">
+    <rect x="58" y="198" width="298" height="205" rx="14"/>
+    <rect x="58" y="488" width="298" height="205" rx="14"/>
+    <rect x="420" y="322" width="230" height="246" rx="14"/>
+    <rect x="790" y="219" width="240" height="108" rx="14"/>
+    <rect x="1138" y="219" width="244" height="108" rx="14"/>
+    <rect x="790" y="440" width="592" height="140" rx="14"/>
+    <rect x="790" y="656" width="220" height="85" rx="14"/>
+    <rect x="1100" y="656" width="282" height="85" rx="14"/>
+  </g>
+  <g>
+    <text x="207" y="238" class="tag">Availability Zone A</text>
+    <text x="207" y="280" class="small">ALB · Public subnet</text>
+    <text x="207" y="329">EC2 · Private subnet</text>
+    <text x="207" y="368">CloudWatch agent</text>
+    <text x="207" y="528" class="tag">Availability Zone B</text>
+    <text x="207" y="570" class="small">ALB · Public subnet</text>
+    <text x="207" y="619">EC2 · Private subnet</text>
+    <text x="207" y="658">CloudWatch agent</text>
+    <text x="535" y="371" class="tag">CloudWatch</text>
+    <text x="535" y="418">CPU · Memory</text>
+    <text x="535" y="453">Disks C: and L:</text>
+    <text x="535" y="526" font-weight="bold">Metric alarms</text>
+    <text x="910" y="264" font-weight="bold">Amazon SNS</text>
+    <text x="910" y="298" class="small">Alarm notifications</text>
+    <text x="1260" y="264" font-weight="bold">AWS Lambda</text>
+    <text x="1260" y="298" class="small">Event forwarding</text>
+    <text x="1160" y="391" class="tag">UDP 514</text>
+    <text x="1086" y="479" class="tag">Checkmk · Private subnet</text>
+    <text x="932" y="538">Existing pollers</text>
+    <text x="1240" y="538">Event receiver</text>
+    <text x="900" y="706">Operations team</text>
+    <text x="1241" y="690">Load balancer</text>
+    <text x="1241" y="721" class="small">Public subnet</text>
+  </g>
+  <g stroke="#14665f" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <path d="M356 359H385V392H417"/><path d="M356 649H385V508H417"/>
+    <path d="M650 517H720V273H787"/><path d="M1030 273H1135"/><path d="M1260 327V437"/>
+  </g>
+  <g stroke="#526984" stroke-width="4" stroke-dasharray="9 6" fill="none" marker-end="url(#access)">
+    <path d="M1010 698H1097"/><path d="M1241 656V583"/>
+  </g>
+  <text x="352" y="754" class="small">Solid arrows · Metrics and alarms</text>
+  <text x="1086" y="778" class="small">Dashed arrows · Operator access</text>
+</svg>

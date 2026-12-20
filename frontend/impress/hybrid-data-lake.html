@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hybrid Data Lake Design | Daniel Soto Vazquez</title>
+  <meta name="description" content="An AWS architecture proposal for fleet telemetry, SaaS records and transactional data, with governed access across accounts and a separate analytics warehouse.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    .explorer { width: min(1120px, 90%); margin: 44px auto 0 }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 14px }
+    button { font: inherit; font-weight: 600; background: #edf6f4; color: #14665f; padding: 9px 16px; border: 0; border-radius: 24px; cursor: pointer }
+    button[aria-pressed=true] { background: #14665f; color: white }
+    .flow { background: #102438; padding: 24px; border-radius: 14px }
+    .flow ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; gap: 38px; padding: 0; margin: 0 }
+    .flow li { background: white; border-radius: 10px; padding: 18px; margin: 0; position: relative }
+    .flow li + li::before { content: "→"; position: absolute; left: -30px; top: 50%; transform: translateY(-50%); color: #9de5d9 }
+    .flow li { overflow-wrap: anywhere }
+    .flow b { display: block; color: #14665f; font-size: 15px }
+    .flow p { color: #edf6f4; margin-top: 20px }
+    @media (max-width: 760px) {
+      .flow ol { grid-template-columns: 1fr }
+      .flow li + li::before { content: "↓"; top: -19px; left: 49% }
+      h1 { font-size: clamp(32px, 8vw, 46px) }
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">AWS data architecture · Design only</p>
+          <h1>Hybrid data lake</h1>
+          <p>I designed a way for teams in different AWS accounts to analyze vehicle telemetry, support tickets and sales records. The proposal covered ingestion, access controls and reporting. It was never implemented.</p>
+        </div>
+        <img src="images/services/hybrid-data-lake.svg" width="720" height="410" alt="Proposed S3 data lake for IoT, SaaS and database records">
+      </div>
+    </header>
+    <div style="width:min(1120px,90%);margin:24px auto 0">
+      <a href="index.html?architecture=hybrid-data-lake#gallery">View architecture in the zoomable gallery →</a>
+    </div>
+    <section class="explorer" aria-labelledby="architecture">
+      <h2 id="architecture">Follow a dataset through the design</h2>
+      <div class="choices" role="group" aria-label="Select a data source">
+        <button aria-pressed="true" aria-controls="fleet">Fleet telemetry</button>
+        <button aria-pressed="false" aria-controls="saas">SaaS records</button>
+        <button aria-pressed="false" aria-controls="warehouse">Transactions</button>
+        <button aria-pressed="false" aria-controls="files">Hybrid storage</button>
+      </div>
+      <div aria-live="polite">
+        <div class="flow" id="fleet">
+          <ol>
+            <li><b>Stream</b>Vehicle metrics through Amazon Data Firehose</li>
+            <li><b>Process</b>Raw S3 files, AWS Batch and Spark on Amazon EMR</li>
+            <li><b>Analyze</b>Curated S3 data for Athena and QuickSight</li>
+          </ol>
+          <p>Devices would send readings continuously. The proposed workflow would group the readings into batches for compute-intensive analysis.</p>
+        </div>
+        <div class="flow" id="saas" hidden>
+          <ol>
+            <li><b>Source</b>ServiceNow tickets and Salesforce records</li>
+            <li><b>Ingest</b>Amazon AppFlow field mapping and delivery to S3</li>
+            <li><b>Report</b>Cataloged datasets for QuickSight dashboards</li>
+          </ol>
+          <p>A support team could review ticket trends using a scheduled extract. The design also considered event-driven updates where supported by the source.</p>
+        </div>
+        <div class="flow" id="warehouse" hidden>
+          <ol>
+            <li><b>Source</b>Orders and transactions in Amazon Aurora</li>
+            <li><b>Transform</b>AWS Glue over JDBC with S3 staging</li>
+            <li><b>Query</b>Amazon Redshift Serverless for analytical workloads</li>
+          </ol>
+          <p>Off-peak extraction would move reporting queries away from the database handling live transactions.</p>
+        </div>
+        <div class="flow" id="files" hidden>
+          <ol>
+            <li><b>Source</b>On-premises file shares and cloud object storage</li>
+            <li><b>Transfer</b>AWS DataSync into the raw S3 bucket</li>
+            <li><b>Prepare</b>AWS Glue crawlers and transformation jobs</li>
+          </ol>
+          <p>The proposal included NFS and SMB shares alongside Azure and Google Cloud storage sources.</p>
+        </div>
+      </div>
+    </section>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Which data should analysts see?</h2>
+          <p>I separated storage into three S3 layers. The raw layer would preserve source records. The curated layer would hold transformed data. The published layer would expose selected datasets to other accounts.</p>
+          <p>For example, a fleet analyst could query a published table of vehicle metrics without needing access to the original device files. The design paired the AWS Glue Data Catalog with Lake Formation permissions to control which tables, rows and columns each team could read.</p>
+        </section>
+        <section>
+          <h2>Managing compute for fleet analysis</h2>
+          <p>I proposed an AWS Step Functions workflow that would start an AWS Batch job to ingest vehicle metrics, create an EMR cluster for Spark processing and write the results to the curated bucket. The final step would terminate the cluster to avoid paying for idle capacity between runs.</p>
+        </section>
+        <section>
+          <h2>Choosing where to run a query</h2>
+          <p>The design offered two query paths. Athena would let analysts explore files directly in S3. For recurring reports that join transactional tables, a separate Redshift Serverless warehouse would handle the analytical queries.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Operational visibility</h2>
+          <p>On workflow failure, a Lambda function would publish a CloudWatch metric. An alarm would notify an SNS topic, with separate functions forwarding alerts to Slack and Microsoft Teams.</p>
+        </section>
+        <section>
+          <h2>Recovery proposal</h2>
+          <p>The design considered copying published data to a second AWS Region and moving older copies to lower-cost storage. Recovery times and costs were never tested.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const choices = document.querySelectorAll('.choices button');
+    for (const button of choices) {
+      button.addEventListener('click', () => {
+        for (const choice of choices) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+          document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== button;
+        }
+      });
+    }
+  </script>
+</body>
+</html>

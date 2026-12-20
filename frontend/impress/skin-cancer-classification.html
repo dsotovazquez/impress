@@ -13,6 +13,9 @@
     nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
     a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
     a:hover { color: #102438 }
+    .resources { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 20px; font-size: 16px }
+    .report { display: inline-block; padding: 12px 18px; border-radius: 7px; color: white; background: #14665f; text-decoration: none; font-size: 16px }
+    .report:hover, .report:focus-visible { color: white; background: #102438 }
     header { background: #edf6f4 }
     .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
     header .layout { align-items: center }
@@ -49,6 +52,11 @@
           <p class="label">Machine learning · PAD-UFES-20</p>
           <h1>Skin lesion classification</h1>
           <p>Which worked better for distinguishing six skin lesion diagnoses? In this experiment, logistic regression using clinical data outperformed the neural networks trained on smartphone photos.</p>
+          <div class="resources">
+            <a class="report" href="resources/CIFO-Proyecto-Memoria.pdf" download="CIFO-Proyecto-Memoria.pdf" hreflang="es">Download full report (PDF, 5.7 MB)</a>
+            <a href="https://github.com/dsotovazquez/cifo-ml/blob/devel/entregables/CIFO-Proyecto/main.ipynb" target="_blank" rel="noopener noreferrer">View notebook on GitHub ↗</a>
+            <a href="resources/CIFO-Proyecto-Presentacion.pdf" target="_blank" rel="noopener noreferrer" hreflang="es">View presentation (PDF) ↗</a>
+          </div>
         </div>
         <div class="result">
           Logistic regression · Held-out test

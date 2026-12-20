@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudWatch to Checkmk | Daniel Soto Vazquez</title>
+  <meta name="description" content="How I connected Amazon CloudWatch alarms across AWS accounts to an airline’s existing Checkmk monitoring system using Amazon SNS and AWS Lambda.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(32px, 6vw, 66px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    figure { width: min(1120px, 90%); margin: 40px auto 0 }
+    figure img { border: 1px solid #d5e4e3 }
+    figcaption { color: #405568; font-size: 15px }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Airline operations · Cross-account monitoring</p>
+          <h1>CloudWatch to Checkmk</h1>
+          <p>The airline’s operations team already used Checkmk. I connected Amazon CloudWatch alarms to that system so the team could follow alerts from AWS workloads in the same console.</p>
+        </div>
+        <a href="#diagram">
+          <img src="images/services/cloudwatch-checkmk.svg" width="720" height="410" alt="Airline monitoring integration">
+          Explore the architecture ↓
+        </a>
+      </div>
+    </header>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Following a disk alarm</h2>
+          <p>Consider an EC2 instance running low on disk space. The CloudWatch agent reports disk metrics from the instance. When the configured alarm enters the alarm state, the notification crosses into a separate AWS account dedicated to monitoring.</p>
+          <ol>
+            <li><strong>Collect metrics.</strong> EC2 instances run in private subnets across two Availability Zones. The monitored resources include CPU, memory and the C: and L: drives.</li>
+            <li><strong>Notify the monitoring account.</strong> CloudWatch sends an alarm notification to an Amazon SNS topic in that account.</li>
+            <li><strong>Deliver the event.</strong> The SNS notification invokes an AWS Lambda function. The function forwards the event to the Checkmk receiver over UDP port 514.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>What changed for operators</h2>
+          <p>The existing Checkmk pollers continued to run their regular checks. AWS alarms arrived through a separate event receiver, so a new alarm could reach Checkmk without waiting for the next polling cycle.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Two AWS accounts</h2>
+          <p>The workload account collects metrics and evaluates alarm conditions. The monitoring account handles notification delivery and hosts the Checkmk components.</p>
+        </section>
+        <section>
+          <h2>Two paths into Checkmk</h2>
+          <p>Operators access the monitoring interface through an Application Load Balancer. Lambda sends events directly to the receiver in a private subnet. The load balancer handles user access, outside the alarm delivery path.</p>
+        </section>
+      </aside>
+    </div>
+    <figure id="diagram">
+      <a href="images/services/checkmk-architecture.svg" target="_blank" rel="noopener">
+        <img src="images/services/checkmk-architecture.svg" width="1440" height="830" alt="CloudWatch alarms from EC2 in two zones reach Checkmk through SNS and Lambda. Operators connect separately through a load balancer.">
+        Open the full-size diagram ↗
+      </a>
+      <figcaption>Solid arrows follow metrics and alarms. Dashed arrows show how the operations team accesses Checkmk. Account names and network identifiers have been omitted.</figcaption>
+    </figure>
+    <nav aria-label="Related content">
+      <a href="index.html#gallery">Browse architectures and zoom in</a>
+      <a href="index.html#services">All business cases</a>
+    </nav>
+  </main>
+</body>
+</html>
