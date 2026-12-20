@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-labelledby="title">
+  <title id="title">AWS Hackathon 2025 · First place</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102438"/><stop offset="1" stop-color="#095451"/></linearGradient>
+    <linearGradient id="gold"><stop stop-color="#ffbf52"/><stop offset=".45" stop-color="#ffe3a1"/><stop offset="1" stop-color="#efa036"/></linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0H720V410H0Z"/>
+  <g fill="none" stroke="#75dec9" opacity=".22" stroke-width="2">
+    <circle cx="540" cy="205" r="151"/><circle cx="540" cy="205" r="191"/><circle cx="540" cy="205" r="231"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold">
+    <text x="54" y="126" font-size="27" letter-spacing="4" fill="#93e2ce">AWS 2025</text>
+    <text x="51" y="212" font-size="61" fill="white">Hackathon</text>
+    <text x="54" y="279" font-size="36" fill="#ffce72">First place</text>
+  </g>
+  <g fill="none" stroke="#ffc56a" stroke-width="13" stroke-linejoin="round">
+    <path d="M480 126H440Q440 209 508 211M600 126H640Q640 209 572 211M540 220V282"/>
+  </g>
+  <path fill="url(#gold)" d="M469 100H611Q611 235 540 235Q469 235 469 100M487 301Q487 273 540 273T593 301Z"/>
+  <path fill="#102f39" d="M540 122L551 146 578 149 558 168 563 194 540 181 517 194 522 168 502 149 529 146Z"/>
+</svg>

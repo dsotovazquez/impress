@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Digital GenAI | Daniel Soto Vazquez</title>
+  <style>
+    body { margin: 0; background: #102438; color: white; font: 16px/1.5 system-ui, sans-serif }
+    main { width: min(94%, 1152px); margin: 4vh auto }
+    a { color: #9de5d9 }
+    h1 { font-size: clamp(24px, 4vw, 36px); margin: 16px 0 }
+    video { display: block; width: 100%; max-height: 72vh; aspect-ratio: 16/9; background: black }
+    video::cue { color: white; background: rgba(0,0,0,.85) }
+    label { display: inline-block; padding: 14px 0; cursor: pointer }
+    input { accent-color: #14665f }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="page-about.html">← About me</a>
+    <h1>Kit Digital GenAI</h1>
+    <video controls playsinline preload="metadata" src="video/aws_ntt_data_sin_red.es_v3_1080p.en.mp4">
+      <track kind="subtitles" label="English" srclang="en" src="video/kit-digital.en.vtt" default>
+    </video>
+    <label><input type="checkbox" checked> English subtitles</label>
+    <p role="alert" hidden>Subtitles could not load. <a href="video/kit-digital.en.vtt" download>Download the English subtitles</a></p>
+  </main>
+  <script>
+    const video = document.querySelector('video');
+    const captions = video.querySelector('track');
+    const toggle = document.querySelector('input');
+    function updateCaptions() {
+      for (const track of video.textTracks) {
+        track.mode = track === captions.track && toggle.checked ? 'showing' : 'disabled';
+      }
+    }
+    toggle.addEventListener('change', updateCaptions);
+    video.addEventListener('loadedmetadata', updateCaptions, { once: true });
+    video.textTracks.addEventListener('change', () => {
+      toggle.checked = Array.from(video.textTracks).some(track => track.mode === 'showing');
+    });
+    captions.addEventListener('error', () => {
+      document.querySelector('[role="alert"]').hidden = false;
+    });
+    updateCaptions();
+  </script>
+</body>
+</html>

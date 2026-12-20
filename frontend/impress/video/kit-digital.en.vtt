@@ -1,0 +1,401 @@
+WEBVTT
+
+00:00.820 --> 00:03.900
+For several years, NTT DATA has been using
+
+00:03.900 --> 00:07.660
+the latest generative AI technology in
+public sector projects.
+
+00:08.340 --> 00:12.300
+Over the past year, NTT DATA and AWS have
+worked with public authorities
+
+00:12.300 --> 00:17.100
+and Spain's Ministry for Digital
+Transformation and the Civil Service
+
+00:17.260 --> 00:20.600
+to help small and medium-sized businesses
+in Spain go digital.
+
+00:20.600 --> 00:23.600
+Together, they designed a grant program
+
+00:23.600 --> 00:26.400
+to help these businesses pay for expert
+advice
+
+00:26.400 --> 00:29.780
+on digital solutions tailored to their
+needs.
+
+00:30.600 --> 00:32.200
+Take Paula, for example.
+
+00:32.200 --> 00:35.720
+She's been running an online business for
+years.
+
+00:36.150 --> 00:38.300
+It urgently needed an update.
+
+00:38.300 --> 00:41.740
+Above all, she needed someone to show her
+how to do it.
+
+00:42.120 --> 00:44.600
+Paula submitted the paperwork.
+
+00:44.600 --> 00:47.800
+Her eligibility was confirmed, and she
+received the advice.
+
+00:47.800 --> 00:51.900
+One final check was needed before the
+grant could be processed.
+
+00:51.950 --> 00:54.700
+As with any consulting service,
+
+00:54.700 --> 00:57.860
+there's a lot of supporting documentation,
+
+00:57.860 --> 01:00.100
+and it can be hard to review.
+
+01:00.420 --> 01:04.500
+Checking those documents against the grant
+rules is a demanding task.
+
+01:05.020 --> 01:07.250
+It's complex and time-consuming.
+
+01:07.540 --> 01:11.200
+That's exactly where NTT DATA and AWS
+
+01:11.200 --> 01:15.140
+have made a difference by using artificial
+intelligence.
+
+01:15.720 --> 01:18.900
+AI automatically analyzes the supporting
+report.
+
+01:18.900 --> 01:23.600
+In seconds, it produces a clear, focused
+executive summary.
+
+01:23.600 --> 01:27.650
+It highlights key facts, flags issues and
+lists conclusions,
+
+01:27.650 --> 01:30.750
+so reviewers can quickly find critical
+information.
+
+01:30.750 --> 01:34.800
+The summaries are also objective and
+consistent.
+
+01:34.800 --> 01:38.300
+They identify entities, relationships and
+actions,
+
+01:38.300 --> 01:41.500
+making it easier to track and follow up on
+each case.
+
+01:41.500 --> 01:45.900
+The system also produces a detailed report
+on all supporting documents.
+
+01:45.900 --> 01:49.200
+It shows which items meet the requirements
+and which don't.
+
+01:49.200 --> 01:52.100
+This helps reviewers work faster.
+
+01:52.100 --> 01:56.200
+Finally, AI tailors each summary to the
+reader's role.
+
+01:56.460 --> 01:59.100
+That makes the context easier to
+understand
+
+01:59.100 --> 02:01.550
+and frees up time for strategic work.
+
+02:01.550 --> 02:04.550
+In Paula's case, it would have taken
+officials
+
+02:04.550 --> 02:07.600
+several days to review and validate her
+report.
+
+02:07.600 --> 02:12.100
+With AI, the same work now takes just a
+few hours.
+
+02:12.100 --> 02:15.900
+Paula received her grant and finished the
+process much sooner.
+
+02:15.900 --> 02:19.850
+Now she has the time and energy to focus
+on what really matters:
+
+02:19.850 --> 02:22.100
+her business.
+
+02:22.940 --> 02:25.400
+We know what you're thinking.
+
+02:25.400 --> 02:27.540
+How does it all work?
+
+02:27.780 --> 02:31.940
+The technology behind it is a generative
+AI model
+
+02:31.940 --> 02:35.950
+that can process documents and search by
+meaning.
+
+02:35.950 --> 02:39.140
+It forms the basis of a robust, scalable
+platform.
+
+02:39.640 --> 02:43.200
+Some use cases rely on retrieval-augmented
+generation (RAG)
+
+02:43.200 --> 02:47.900
+so generative AI models can accurately
+analyze a specific set of data.
+
+02:47.900 --> 02:50.250
+Let's take a closer look.
+
+02:50.250 --> 02:53.150
+Documents come from an Amazon S3 bucket.
+
+02:53.150 --> 02:56.350
+Apache Airflow coordinates processing.
+
+02:56.350 --> 02:59.850
+The application runs on microservices
+deployed on Amazon EC2.
+
+02:59.850 --> 03:03.100
+They extract text from PDFs with Amazon
+Textract,
+
+03:03.420 --> 03:05.800
+index it in Amazon OpenSearch
+
+03:05.800 --> 03:09.400
+and generate embeddings with Titan on
+Amazon Bedrock.
+
+03:09.520 --> 03:13.100
+Adding new microservices makes it easy to
+support new use cases.
+
+03:13.100 --> 03:18.080
+They use Claude Sonnet, a generative AI
+model, to process natural language.
+
+03:18.480 --> 03:22.650
+Amazon RDS for MariaDB stores metadata and
+session data.
+
+03:23.000 --> 03:25.900
+Users see the results on dashboards.
+
+03:26.180 --> 03:29.400
+To keep everything running smoothly,
+
+03:29.400 --> 03:32.400
+we follow DevOps best practices:
+
+03:32.400 --> 03:35.260
+separate environments, continuous
+integration
+
+03:35.260 --> 03:37.800
+and control over the entire lifecycle.
+
+03:38.080 --> 03:40.900
+CloudWatch monitors everything in real
+time
+
+03:40.900 --> 03:43.820
+for full visibility into performance.
+
+03:44.760 --> 03:48.100
+Protecting Paula's data was essential,
+
+03:48.100 --> 03:53.040
+as was safeguarding the data of small and
+medium-sized businesses across Spain.
+
+03:53.460 --> 03:56.200
+The architecture is secure end to end.
+
+03:56.200 --> 04:00.800
+We encrypt data in transit with TLS and at
+rest with AWS KMS.
+
+04:00.800 --> 04:04.920
+We use private networks, access controls
+and auditable secrets.
+
+04:05.380 --> 04:08.400
+Public agencies can trust the system
+
+04:08.400 --> 04:11.560
+to protect critical government
+information.
+
+04:11.980 --> 04:15.200
+To prevent unexpected failures,
+
+04:15.200 --> 04:19.720
+we tested the system in many scenarios and
+under heavy loads.
+
+04:20.160 --> 04:23.600
+Each component supports retries and
+recovery queues.
+
+04:23.600 --> 04:27.880
+When service API calls fail, retries use
+exponential backoff.
+
+04:28.500 --> 04:32.760
+We also run disaster recovery tests every
+month.
+
+04:33.620 --> 04:38.280
+What if 5,000 businesses suddenly need
+their reports validated at once?
+
+04:38.280 --> 04:40.370
+Honestly? Not much changes.
+
+04:40.370 --> 04:44.640
+Each new use case runs as an independent
+microservice.
+
+04:44.840 --> 04:48.850
+We use foundation models like Titan and
+Claude Sonnet through Amazon Bedrock.
+
+04:48.960 --> 04:52.500
+Auto Scaling adjusts the platform's
+capacity
+
+04:52.500 --> 04:56.900
+to meet the business's processing needs at
+any given time.
+
+04:57.300 --> 05:01.900
+Smart scaling and efficient resource
+management
+
+05:01.900 --> 05:05.100
+help us keep costs down,
+
+05:05.100 --> 05:08.100
+minimizing the cost of processing each
+document.
+
+05:08.100 --> 05:12.740
+We shut down resources after hours and
+track costs in detail.
+
+05:12.740 --> 05:15.500
+That saves money without sacrificing
+capacity.
+
+05:15.500 --> 05:18.420
+The benefits go beyond cost savings.
+
+05:18.580 --> 05:20.350
+We save energy, too.
+
+05:20.350 --> 05:24.120
+Our energy policy prioritizes renewable
+sources,
+
+05:24.360 --> 05:27.200
+as many AWS data centers already do.
+
+05:27.200 --> 05:31.600
+Once the AI models used in business
+processes converge,
+
+05:31.600 --> 05:34.100
+they won't need further training.
+
+05:34.100 --> 05:37.200
+The platform will run inference alone,
+
+05:37.200 --> 05:41.150
+helping to reduce its carbon footprint.
+
+05:41.300 --> 05:45.900
+In the end, a well-designed architecture
+with a clear purpose pays off.
+
+05:45.900 --> 05:48.450
+The numbers speak for themselves.
+
+05:48.450 --> 05:53.300
+The system can process over 250 grant
+reports a day.
+
+05:53.300 --> 05:56.600
+It significantly cuts processing times
+
+05:56.600 --> 06:00.400
+and automates many previously manual
+tasks.
+
+06:00.400 --> 06:02.680
+But there's more to it than numbers.
+
+06:02.680 --> 06:05.200
+The system summarizes and validates
+reports,
+
+06:05.200 --> 06:08.040
+helping people make quick, objective
+decisions.
+
+06:08.820 --> 06:12.900
+NTT DATA and AWS have worked with
+government agencies
+
+06:12.900 --> 06:17.100
+to put generative AI to work for the
+public sector.
+
+06:17.100 --> 06:20.820
+This helps public servants make better use
+of their expertise
+
+06:20.820 --> 06:24.980
+and supports economic and social progress
+through Spain's small businesses.
+
+06:26.340 --> 06:28.650
+NTT DATA and AWS.
+
+06:28.650 --> 06:31.600
+Putting generative AI to work for
+everyone.

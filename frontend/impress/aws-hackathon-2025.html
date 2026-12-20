@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Hackathon 2025 | Daniel Soto Vazquez</title>
+  <meta name="description" content="How our eight-person NTT DATA team built a financial assistant in one day and won first place at the AWS hackathon in Madrid.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">NTT DATA · Madrid · 16 September 2025</p>
+          <h1>AWS Hackathon 2025</h1>
+          <p>I led an eight-person team at the AWS Financial Services Generative AI Partner Hackathon. We won first place with a working prototype that helps people turn a savings goal into a plan.</p>
+        </div>
+        <a href="https://ifgeekthen.nttdata.com/s/post/un-dia-un-reto-y-mucha-ia-asi-ganamos-el-hackathon-aws-2025-MCKWCT3TWWQVFWPLEOZEBYLTJVGA?language=es" target="_blank" rel="noopener noreferrer">
+          <img src="images/services/aws-hackathon.svg" width="720" height="410" alt="First place at the AWS Hackathon 2025">
+          Read the NTT DATA article in Spanish ↗
+        </a>
+      </div>
+    </header>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>One day to build a financial assistant</h2>
+          <p>AWS offered several challenges, including fraud detection and customer support. We chose personal savings because a single conversation could connect three decisions. What am I saving for? How much can I set aside? Which banking products might fit my plans?</p>
+        </section>
+        <section>
+          <h2>Three agents, one conversation</h2>
+          <p>Users signed in to a Streamlit app through Amazon Cognito. The app sent questions through Amazon API Gateway to an orchestrator that coordinated three specialist agents.</p>
+          <ol>
+            <li><strong>Savings estimates.</strong> The first agent suggested how much to set aside and how often.</li>
+            <li><strong>Goal setting.</strong> The second helped users define a concrete target for their savings.</li>
+            <li><strong>Product matching.</strong> The third suggested banking products suited to the user’s goals and circumstances.</li>
+          </ol>
+          <p>Amazon Nova on Amazon Bedrock generated responses. AWS Lambda functions connected the services, and Amazon OpenSearch served as the vector store.</p>
+        </section>
+        <section>
+          <h2>What we demonstrated</h2>
+          <p>We signed in live and asked the chatbot questions about saving and investing. We then walked the judges through the architecture. They singled out how we had integrated multiple AWS services in just a few hours.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>My role</h2>
+          <p>I led the NTT DATA team from the initial choice of challenge through the final demo. Our shared priority was to get a complete conversation working before the deadline.</p>
+        </section>
+        <section>
+          <h2>What came next?</h2>
+          <p>We finished sign-in and basic chat. Retrieval-augmented generation (RAG) remained a proposed next step. It would let the assistant look up relevant product documents before answering a question.</p>
+        </section>
+        <section>
+          <h2>Team account</h2>
+          <p><a href="https://ifgeekthen.nttdata.com/s/post/un-dia-un-reto-y-mucha-ia-asi-ganamos-el-hackathon-aws-2025-MCKWCT3TWWQVFWPLEOZEBYLTJVGA?language=es">Chema Silva’s recap for NTT DATA</a><br>26 September 2025 · Spanish</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

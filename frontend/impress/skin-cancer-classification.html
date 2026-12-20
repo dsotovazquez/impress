@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skin Lesion Classification | Daniel Soto Vazquez</title>
+  <meta name="description" content="Comparing clinical variables and smartphone photos for six skin lesion diagnoses on PAD-UFES-20, with patient-level splits and an AWS deployment design.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    .result { background: #102438; color: white; border-radius: 16px; padding: 28px }
+    .result strong { display: block; font-size: clamp(44px, 6vw, 72px); line-height: 1.2; color: #95e1cf }
+    .result p { color: white; font-size: 16px }
+    figure { margin: 22px 0 }
+    figcaption { font-size: 15px; color: #405568; margin-top: 16px }
+    table { width: 100%; border-collapse: collapse; font-size: clamp(13px, 2vw, 16px); font-variant-numeric: tabular-nums }
+    td, th { text-align: center; padding: 9px 2px; border-bottom: 1px solid #dfe7ea }
+    th:first-child { text-align: left }
+    thead { color: #14665f }
+    .best { background: #edf6f4 }
+    .matrix td { border: 2px solid white; background: #edf3f7 }
+    .matrix .hit { color: white; background: #14665f }
+    .matrix .miss { background: #ffdfa6 }
+    .matrix { table-layout: fixed }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Machine learning · PAD-UFES-20</p>
+          <h1>Skin lesion classification</h1>
+          <p>Which worked better for distinguishing six skin lesion diagnoses? In this experiment, logistic regression using clinical data outperformed the neural networks trained on smartphone photos.</p>
+        </div>
+        <div class="result">
+          Logistic regression · Held-out test
+          <strong>64.43%</strong>
+          balanced accuracy
+          <p>57.39% macro precision across six diagnoses</p>
+        </div>
+      </div>
+    </header>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Two ways to describe a lesion</h2>
+          <p>I compared two sources of information from PAD-UFES-20. The tabular models used 21 variables, including age, skin type, medical history, lesion size and symptoms. The image models used smartphone photographs taken under varying lighting and framing conditions.</p>
+          <p>I evaluated custom convolutional networks and two pretrained models, MobileNetV2 and EfficientNetB0. The best image model, EfficientNetB0, reached 53.9% balanced accuracy on validation. All three finalists used tabular data.</p>
+        </section>
+        <section>
+          <h2>How the finalists compared</h2>
+          <p>I selected the model by cross-validation balanced accuracy. This metric averages recall across the six diagnoses, giving each diagnosis the same weight regardless of how often it occurs.</p>
+          <figure>
+            <table aria-label="Finalist scores on cross-validation and held-out test data">
+              <thead><tr><th scope="col">Model</th><th scope="col">CV<br>balanced<br>accuracy</th><th scope="col">Test<br>balanced<br>accuracy</th><th scope="col">Test<br>macro<br>precision</th></tr></thead>
+              <tbody>
+                <tr class="best"><th scope="row">Logistic regression</th><td>68.97%</td><td><strong>64.43%</strong></td><td>57.39%</td></tr>
+                <tr><th scope="row">Kumo</th><td>62.62%</td><td>60.97%</td><td>68.53%</td></tr>
+                <tr><th scope="row">Gradient boosting</th><td>58.48%</td><td>61.49%</td><td>69.54%</td></tr>
+              </tbody>
+            </table>
+            <figcaption>CV stands for cross-validation. I reserved the test set for the final comparison.</figcaption>
+          </figure>
+          <p>Logistic regression had the highest average recall on the test set. Gradient boosting led on macro precision, which measures how often predictions for each class were correct, averaged across classes.</p>
+        </section>
+        <section>
+          <h2>Where the model made mistakes</h2>
+          <p>In cross-validation, the model classified 155 basal cell carcinoma cases as squamous cell carcinoma. It made the reverse error 42 times. These mistakes are easy to miss in a single average score.</p>
+          <figure>
+            <table class="matrix" aria-label="Logistic regression cross-validation confusion matrix. Rows are actual diagnoses and columns are predicted diagnoses.">
+              <thead><tr><th scope="col">Actual</th><th>ACK</th><th>BCC</th><th>MEL</th><th>NEV</th><th>SCC</th><th>SEK</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ACK</th><td class="hit">421</td><td>33</td><td>5</td><td>24</td><td>46</td><td>51</td></tr>
+                <tr><th scope="row">BCC</th><td>40</td><td class="hit">415</td><td>25</td><td>19</td><td class="miss">155</td><td>13</td></tr>
+                <tr><th scope="row">MEL</th><td>2</td><td>0</td><td class="hit">33</td><td>4</td><td>3</td><td>0</td></tr>
+                <tr><th scope="row">NEV</th><td>4</td><td>4</td><td>13</td><td class="hit">150</td><td>2</td><td>21</td></tr>
+                <tr><th scope="row">SCC</th><td>13</td><td class="miss">42</td><td>7</td><td>2</td><td class="hit">78</td><td>6</td></tr>
+                <tr><th scope="row">SEK</th><td>21</td><td>11</td><td>1</td><td>17</td><td>6</td><td class="hit">132</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Cross-validation counts for logistic regression. Rows show the actual diagnosis and columns show the prediction. The diagonal counts correct predictions.</figcaption>
+          </figure>
+          <p>This study evaluates a research prototype. It does not establish that the model is safe for clinical use.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Six diagnoses</h2>
+          <p><b>ACK</b> · Actinic keratosis<br><b>BCC</b> · Basal cell carcinoma<br><b>MEL</b> · Melanoma<br><b>NEV</b> · Nevus<br><b>SCC</b> · Squamous cell carcinoma<br><b>SEK</b> · Seborrheic keratosis</p>
+        </section>
+        <section>
+          <h2>Keeping patients separate</h2>
+          <p>I kept all samples from each patient in the same partition. I excluded patient, lesion and image identifiers, file paths, image hashes and biopsy status from the predictors.</p>
+        </section>
+        <section>
+          <h2>Model selection</h2>
+          <p>The selected logistic regression model used robust scaling and automatic class weights. Two rounds of randomized search narrowed the hyperparameter range before the final grid search.</p>
+        </section>
+        <section>
+          <h2>Proposed AWS workflow</h2>
+          <ol>
+            <li><strong>Prepare data.</strong> Use AWS Glue and Amazon DataZone to discover and access data. Validate features processed with Spark before storing them in SageMaker Feature Store.</li>
+            <li><strong>Train and review.</strong> Track feature versions, compare per-class results against the baseline and register the model with its evaluation report for human review.</li>
+            <li><strong>Run predictions.</strong> Use SageMaker Batch Transform for offline jobs. For real-time use, test the endpoint in staging and require approval before promotion.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

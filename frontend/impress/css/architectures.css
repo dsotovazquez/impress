@@ -1,0 +1,22 @@
+.arch-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:24px }
+.arch-grid article { border:1px solid #d5e4e3; border-radius:14px; overflow:hidden; background:white }
+.arch-grid article>div { padding:18px 22px }
+.arch-grid h3 { font-size:21px; margin:4px 0 10px }
+.arch-grid small,.arch-grid a { color:#14665f; font-weight:700 }
+.arch-grid button { width:100%; display:block; padding:14px; position:relative; border:none; background:#fff; cursor:zoom-in; border-bottom:1px solid #e0eceb }
+.arch-grid img { width:100%; aspect-ratio:16/9; object-fit:contain; display:block }
+.arch-grid button span { position:absolute; bottom:10px; right:10px; background:#102438; color:#fff; padding:6px 12px; border-radius:24px }
+.arch-filters,.arch-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.arch-filters { margin:20px 0 }
+.arch-filters button,.arch-toolbar button { border-radius:22px; background:#edf6f4; color:#14665f; font-weight:600; padding:8px 17px; border:none }
+.arch-filters button[aria-pressed=true],.arch-filters button:hover,.arch-toolbar button:hover { color:white; background:#14665f }
+#arch-view { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; border:0; margin:0 }
+#arch-view[open] { display:flex; flex-direction:column }
+body:has(#arch-view[open]) { overflow:hidden }
+.arch-toolbar { background:#102438; padding:12px; color:white }
+.arch-toolbar strong { flex:1; min-width:150px; overflow-wrap:anywhere }
+.arch-toolbar button { min-width:44px; font-size:18px; padding:6px 12px }
+.arch-stage { flex:1; min-height:0; position:relative; overflow:hidden; touch-action:none; cursor:grab; user-select:none }
+.arch-stage:active { cursor:grabbing }
+.arch-stage img { position:absolute; top:0; left:0; max-width:none; max-height:none; transform-origin:0 0; pointer-events:none }
+@media(max-width:520px){.arch-toolbar strong { flex-basis:100% }}

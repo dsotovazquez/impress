@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRAR Classification | Daniel Soto Vazquez</title>
+  <meta name="description" content="Comparing tabular models and panoramic dental X-rays for three BRAR grades, from grouped validation to a held-out test and an AWS deployment design.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    .result { background: #102438; color: white; border-radius: 16px; padding: 28px }
+    .result strong { display: block; font-size: clamp(44px, 6vw, 72px); line-height: 1.2; color: #95e1cf }
+    .result p { color: white; font-size: 16px }
+    figure { margin: 22px 0 }
+    figcaption { font-size: 15px; color: #405568; margin-top: 16px }
+    .score { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; font-size: 16px; font-variant-numeric: tabular-nums }
+    .bar { background: #edf1f4; border-radius: 6px; height: 10px; margin-top: 4px }
+    .bar::before { content: ""; display: block; width: var(--score); height: 100%; background: var(--ink, #57738c); border-radius: inherit }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">Machine learning · Dental imaging</p>
+          <h1>BRAR classification</h1>
+          <p>Which input better distinguishes three grades of age-adjusted bone loss around teeth? I compared models trained on six patient characteristics with neural networks trained on panoramic dental X-rays.</p>
+        </div>
+        <div class="result">
+          Logistic regression · Held-out test
+          <strong>58.55%</strong>
+          balanced accuracy
+          <p>54.62% macro precision across three grades</p>
+        </div>
+      </div>
+    </header>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>What the model predicts</h2>
+          <p>The Bone Resorption Age Ratio (BRAR) captures bone loss relative to age. Each record has a grade from 1 to 3. Higher grades indicate greater relative bone loss, but the difference between adjacent grades need not be equal.</p>
+          <p>The tabular models used age, gender, missing tooth count, implant status, residual root status and the logarithm of the functional tooth count. The image models used panoramic X-rays showing both dental arches. I evaluated the two inputs separately.</p>
+        </section>
+        <section>
+          <h2>How the models compared</h2>
+          <p>Balanced accuracy gives each grade equal weight. It averages the percentage of cases correctly identified within each grade, so a common grade cannot dominate the score.</p>
+          <figure aria-label="Validation balanced accuracy by model">
+            <p class="label">Validation balanced accuracy</p>
+            <div class="score"><span>Logistic regression</span><b>58.37%</b></div>
+            <div class="bar" aria-hidden="true" style="--score:58.37%;--ink:#14665f"></div>
+            <div class="score"><span>Kumo</span><b>54.43%</b></div>
+            <div class="bar" aria-hidden="true" style="--score:54.43%"></div>
+            <div class="score"><span>Random forest</span><b>54.01%</b></div>
+            <div class="bar" aria-hidden="true" style="--score:54.01%"></div>
+            <div class="score"><span>Histogram gradient boosting</span><b>52.67%</b></div>
+            <div class="bar" aria-hidden="true" style="--score:52.67%"></div>
+            <div class="score"><span>EfficientNetB0 · X-rays</span><b>35.7%</b></div>
+            <div class="bar" aria-hidden="true" style="--score:35.7%"></div>
+            <div class="score"><span>Dummy baseline</span><b>33.33%</b></div>
+            <div class="bar" aria-hidden="true" style="--score:33.33%;--ink:#84909b"></div>
+            <figcaption>Bars run from 0 to 100%. Tabular scores average five grouped folds. The image score comes from a fixed validation split, so comparisons across input types are exploratory.</figcaption>
+          </figure>
+          <p>Logistic regression led the tabular models. EfficientNetB0 was the strongest image model, but its validation score was only slightly above the baseline. The base convolutional network showed signs of overfitting, dropping from 59.3% on training data to 34.3% on validation data.</p>
+        </section>
+        <section>
+          <h2>From selection to the final test</h2>
+          <p>I selected logistic regression before examining the common test set. The pipeline filled missing values, standardized numeric inputs and encoded gender. It applied random undersampling followed by SMOTE only during fitting.</p>
+          <p>Test balanced accuracy was 58.55%, close to the 58.37% validation score. The result supports further evaluation of this model as a research baseline. Its suitability for clinical use remains untested.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>Checking for leakage</h2>
+          <p>I excluded direct BRAR measurements and kept identifiers, file paths and image hashes out of the model inputs. These fields helped link images, check duplicates and group related records.</p>
+          <p>The grouping relies on identifiers derived from filenames. Confirming that each patient appears in only one partition remains an open check. Age also warrants scrutiny because it contributes to the target definition.</p>
+        </section>
+        <section>
+          <h2>Proposed AWS workflow</h2>
+          <ol>
+            <li><strong>Prepare features.</strong> Discover data in AWS Glue, manage access with Amazon DataZone and validate Spark transformations before publishing features to SageMaker Feature Store.</li>
+            <li><strong>Train and review.</strong> Compare each model against the baseline, inspect errors by grade and register the model with its evaluation report for human approval.</li>
+            <li><strong>Run predictions.</strong> Use SageMaker Batch Transform for scheduled jobs or test a real-time endpoint in staging before production approval.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Next experiment</h2>
+          <p>Would X-rays add information beyond the six tabular inputs? A combined model evaluated on the same patient groups could answer that question.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

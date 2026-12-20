@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Digital | NTT DATA · Daniel Soto Vazquez</title>
+  <meta name="description" content="How NTT DATA used generative AI on AWS to help public sector reviewers check supporting documents for digital grants in Spain.">
+  <link rel="icon" href="images/favicon.png">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #102438; font: 17px/1.6 system-ui, sans-serif }
+    nav, .layout { width: min(1120px, 90%); margin: auto }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 22px 0 }
+    a { color: #14665f; font-weight: 650; text-underline-offset: 4px }
+    a:hover { color: #102438 }
+    header { background: #edf6f4 }
+    .layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7%; padding: clamp(36px, 5vw, 72px) 0 }
+    header .layout { align-items: center }
+    img { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 10px }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em }
+    h1 { font-size: clamp(42px, 6vw, 72px) }
+    h2 { font-size: 28px }
+    p { margin: 12px 0 0; color: #405568 }
+    header p { font-size: 20px }
+    .label { font-size: 16px; color: #14665f; font-weight: 700; margin: 0 0 12px }
+    section + section { margin-top: 32px }
+    aside { align-self: start; border-top: 4px solid #14665f; padding: 26px; background: #f4f8fa }
+    li + li { margin-top: 14px }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 32px }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="index.html#services">← Business cases</a>
+    <a href="page-about.html">About me</a>
+  </nav>
+  <main>
+    <header>
+      <div class="layout">
+        <div>
+          <p class="label">NTT DATA · Generative AI on AWS</p>
+          <h1>Kit Digital</h1>
+          <p>How a public sector team in Spain uses AI to check grant reports and flag missing or inconsistent information for human review.</p>
+        </div>
+        <a href="kit-digital.html">
+          <img src="images/services/kit-digital.jpg" width="720" height="410" alt="NTT DATA and AWS">
+          ▶ Watch the project video (6:37)
+        </a>
+      </div>
+    </header>
+    <div class="layout">
+      <article>
+        <section>
+          <h2>Why reviews took days</h2>
+          <p>After a small business received digital consulting services, reviewers still had to check the supporting documents against the grant rules. Finding the relevant evidence in lengthy reports could take days.</p>
+        </section>
+        <section>
+          <h2>How the platform works</h2>
+          <ol>
+            <li><strong>Extract the text.</strong> Apache Airflow coordinates processing as PDFs arrive in Amazon S3. Services running on Amazon EC2 use Amazon Textract to read the documents.</li>
+            <li><strong>Find relevant passages.</strong> Amazon Titan generates embeddings through Amazon Bedrock. Amazon OpenSearch indexes the content so the system can find passages by meaning, even when the wording differs.</li>
+            <li><strong>Support the reviewer.</strong> Claude Sonnet summarizes the evidence. Reviewers see key findings and a detailed breakdown of which requirements appear to be met and which need attention.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Processing capacity</h2>
+          <p>The platform can process more than 250 grant reports a day. In the example shown in the video, a review that would have taken several days takes just a few hours.</p>
+        </section>
+      </article>
+      <aside>
+        <section>
+          <h2>My role</h2>
+          <p>As the sole infrastructure architect and engineer on the project, I designed the AWS architecture, wrote the infrastructure as code and deployed the platform.</p>
+        </section>
+        <section>
+          <h2>Protecting grant data</h2>
+          <p>The platform uses private networks and controlled access. TLS protects data in transit, and AWS KMS manages encryption keys for stored data.</p>
+        </section>
+        <section>
+          <h2>Recognition</h2>
+          <p>NTT DATA recognized Kit Digital with an internal project award in 2025.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
