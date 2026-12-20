@@ -262,3 +262,6 @@ terraform.rc
 
 # Models Data
 **/data/*
+
+# draw.io backups
+*.drawio.bkp
